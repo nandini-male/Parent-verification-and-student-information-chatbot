@@ -1,0 +1,45 @@
+server:
+  port: 8080
+
+app:
+  seed-demo-data: ${APP_SEED_DEMO_DATA:false}
+
+spring:
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/parent_portal?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+whatsapp:
+  verify-token: ${WHATSAPP_VERIFY_TOKEN:change-me}
+  access-token: ${WHATSAPP_ACCESS_TOKEN:}
+  phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+  graph-api-version: ${WHATSAPP_GRAPH_API_VERSION:v22.0}
+
+jwt:
+  secret: ${JWT_SECRET:parent-portal-chatbot-secret-key-please-change-1234567890}
+  expiration-minutes: ${JWT_EXP_MINUTES:120}
+
+chatbot:
+  otp-expiration-minutes: ${OTP_EXP_MINUTES:5}
+  admin-contact: ${ACADEMIC_ADMIN_CONTACT:+91-9000000001}
+  advisor-contact: ${CLASS_ADVISOR_CONTACT:+91-9000000002}
+  faculty-contact: ${FACULTY_CONTACT:+91-9000000003}
+
+sms:
+  enabled: ${SMS_ENABLED:false}
+  account-sid: ${SMS_TWILIO_ACCOUNT_SID:}
+  auth-token: ${SMS_TWILIO_AUTH_TOKEN:}
+  from-number: ${SMS_FROM_NUMBER:}
+  api-base-url: ${SMS_API_BASE_URL:https://api.twilio.com}
+
+logging:
+  level:
+    com.university.parentportalchatbot: INFO
